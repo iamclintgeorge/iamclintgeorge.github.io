@@ -1,12 +1,14 @@
 +++
 title = "Covenant Theology: Understanding God's Redemptive Plan"
 date = "2026-01-26"
+description = "When we speak of Reformed Theology we cannot avoid Covenant theology, for it is the theological framework which binds the Old Testament and the New Testament."
 
 [taxonomies]
 tags = ["Theology", "Reformed"]
 +++
 
-<b>"I will put enmity between you and the woman, and between your offspring and her offspring; he shall bruise your head, and you shall bruise his heel."</b> - Genesis 3:15
+> "I will put enmity between you and the woman, and between your offspring and her offspring; he shall bruise your head, and you shall bruise his heel."
+> <cite>Genesis 3:15</cite>
 
 ## What is Covenant Theology?
 
@@ -16,7 +18,8 @@ When we speak of Reformed Theology we cannot avoid Covenant theology, for it is 
 
 ### 1. Covenant of Redemption - The Eternal Plan Before Time Began
 
-"In hope of eternal life, which God, who never lies, promised before the ages began"- Titus 1:2
+> "In hope of eternal life, which God, who never lies, promised before the ages began"
+> <cite>Titus 1:2</cite>
 
 This covenant exists within the Godhead - the Trinity where the plan of human redemption was established before the creation of the world. Here, we see:
 
@@ -65,14 +68,15 @@ One thing to note here is that the Old Covenant was progressively exposed to the
 
 ## Christ: The Fulfilment of Covenants
 
-"But he was pierced for our transgressions;  
-he was crushed for our iniquities;  
-upon him was the chastisement that brought us peace,  
-and with his wounds we are healed.  
-All we like sheep have gone astray;  
-we have turned—every one—to his own way;  
-and the Lord has laid on him  
-the iniquity of us all" - Isaiah 53:5-6
+> "But he was pierced for our transgressions;  
+> he was crushed for our iniquities;  
+> upon him was the chastisement that brought us peace,  
+> and with his wounds we are healed.  
+> All we like sheep have gone astray;  
+> we have turned—every one—to his own way;  
+> and the Lord has laid on him  
+> the iniquity of us all"
+> <cite>Isaiah 53:5-6</cite>
 
 <b>Jesus Christ </b> as the last Adam, perfectly fulfils the Covenant of Works through his perfect obedience, his sacrificial death and his resurrection.
 

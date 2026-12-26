@@ -1,6 +1,7 @@
 +++
 title = "LFX Linux Kernel Mentorship"
 date = "2025-12-27"
+description = "I have been a Linux user for quite a long time now and have always been curious about how the internals work."
 
 [taxonomies]
 tags = ["Linux", "LFX"]
@@ -42,7 +43,7 @@ One of the graduation criteria for the program was that the five accepted patche
 
 * **Filesystem/anon_inode**: Replaced a NULL pointer passed as a function parameter with an empty array containing a NULL pointer
 * **ublk/kublk**: Updated `_Static_assert` to use C11 syntax instead of C23 syntax
-* **Coredump**: Replaced dereferencing a NULL pointer with `__builtin_trap()` to intentionally crash the program safely, as the compiler might otherwise optimize away the crash <br> <br>
+* **Coredump**: Replaced dereferencing a NULL pointer with `__builtin_trap()` to intentionally crash the program safely, as the compiler might otherwise optimize away the crash
 
 #### NOTE: Make sure to test the patches well before you send, regardless of how minor the change may be!! 
 

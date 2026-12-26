@@ -1,0 +1,8 @@
+<footer class="grid site-footer">
+<nav class="site-nav" aria-label="Elsewhere">
+{% for item in config.extra.social -%}
+<a href="{{ item.url | safe }}">{{ item.name }}</a>
+{% endfor -%}
+{% if config.generate_feeds %}<a href="{{ get_url(path='atom.xml') | safe }}">Atom feed</a>{% endif %}
+</nav>
+</footer>

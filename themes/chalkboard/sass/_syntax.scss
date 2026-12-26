@@ -1,0 +1,19 @@
+// Zola adds these classes when highlight_theme is "css".
+.z-comment {
+  color: var(--mute);
+}
+
+.z-string {
+  color: var(--sage);
+}
+
+.z-constant,
+.z-storage {
+  color: var(--brass);
+}
+
+.z-keyword,
+.z-entity.z-name,
+.z-support {
+  color: var(--blue);
+}

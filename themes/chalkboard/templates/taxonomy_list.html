@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block meta -%}
+{% set page_name = taxonomy.name | capitalize -%}
+{% set meta_description = "" -%}
+{% include "partials/meta.html" %}
+{%- endblock %}
+{% block main %}
+<div class="grid lead"><h1 class="title">{{ taxonomy.name | capitalize }}</h1></div>
+{% for term in terms -%}
+<div class="grid row row-compact">
+<span class="meta">{{ term.page_count }} article{{ term.page_count | pluralize }}</span>
+<h2 class="entry-title"><a href="{{ term.permalink | safe }}">{{ term.name }}</a></h2>
+</div>
+{% endfor -%}
+{% endblock %}

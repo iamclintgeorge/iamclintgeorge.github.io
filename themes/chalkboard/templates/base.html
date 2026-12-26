@@ -1,0 +1,28 @@
+{% import "macros/icons.html" as icons -%}
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% block meta -%}
+{% set meta_description = config.description | default(value="") -%}
+{% include "partials/meta.html" %}
+{%- endblock %}
+{# Runs before paint so a saved theme does not flash. -#}
+<script>try{const t=localStorage.getItem("pref-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="preload" href="{{ get_url(path='fonts/inter.woff2') | safe }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ get_url(path='chalkboard.css', cachebust=true) | safe }}">
+<script src="{{ get_url(path='js/theme.js', cachebust=true) | safe }}" defer></script>
+{% block scripts %}{% endblock %}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+{% include "partials/header.html" %}
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+{% include "partials/footer.html" %}
+</div>
+</body>
+</html>

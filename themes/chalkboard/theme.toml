@@ -1,0 +1,11 @@
+name = "Chalkboard"
+description = "A quiet, typographic blog theme on a twelve-column grid."
+min_version = "0.19.0"
+
+[extra]
+# Text above the article list on the home page.
+intro = ""
+# Header links: { name = "Articles", path = "/" }
+nav = []
+# Footer links: { name = "GitHub", url = "https://…" }
+social = []
