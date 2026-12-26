@@ -1,0 +1,5 @@
+<div class="meta">
+{% if post.date %}<time datetime="{{ post.date }}">{{ post.date | date(format="%-d %B %Y") }}</time>{% endif %}
+<span>{{ post.reading_time }} min read</span>
+{% include "partials/tag_links.html" %}
+</div>

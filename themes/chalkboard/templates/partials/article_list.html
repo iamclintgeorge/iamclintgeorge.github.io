@@ -1,0 +1,18 @@
+{% for post in paginator.pages | default(value=section.pages | default(value=[])) -%}
+<article class="grid row">
+{% include "partials/article_meta.html" %}
+<div class="row-text">
+<h2 class="title"><a href="{{ post.permalink | safe }}">{{ post.title }}</a></h2>
+<p>{% if post.description %}{{ post.description }}{% else %}{{ post.content | striptags | truncate(length=160) | safe }}{% endif %}</p>
+</div>
+</article>
+{% endfor -%}
+{% if paginator and paginator.number_pagers > 1 -%}
+<nav class="grid pager" aria-label="Pages">
+<div>
+{% if paginator.previous %}<a rel="prev" href="{{ paginator.previous | safe }}">Newer</a>{% endif %}
+<span>Page {{ paginator.current_index }} of {{ paginator.number_pagers }}</span>
+{% if paginator.next %}<a rel="next" href="{{ paginator.next | safe }}">Older</a>{% endif %}
+</div>
+</nav>
+{%- endif %}

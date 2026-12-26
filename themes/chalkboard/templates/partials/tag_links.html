@@ -1,0 +1,3 @@
+{% if post.taxonomies.tags -%}
+<span class="tags">{% for tag in post.taxonomies.tags %}<a href="{{ get_taxonomy_url(kind='tags', name=tag) | safe }}">{{ tag }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</span>
+{%- endif %}

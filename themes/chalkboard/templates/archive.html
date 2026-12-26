@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block meta -%}
+{% set page_name = section.title | default(value="Index") -%}
+{% set meta_description = "" -%}
+{% include "partials/meta.html" %}
+{%- endblock %}
+{% block scripts -%}
+<script src="{{ get_url(path='elasticlunr.min.js') | safe }}" defer></script>
+<script src="{{ get_url(path='js/archive.js', cachebust=true) | safe }}" defer></script>
+{%- endblock %}
+{% block main %}
+{% set posts = get_section(path="posts/_index.md") | get(key="pages") -%}
+{# group_by sorts years oldest first, so collect them in page order. -#}
+{% set_global years = [] -%}
+{% for post in posts -%}
+{% if post.year not in years %}{% set_global years = years | concat(with=post.year) %}{% endif -%}
+{% endfor -%}
+<div class="grid lead">
+<h1 class="title">{{ section.title | default(value="Index") }}</h1>
+<form class="filters" role="search" data-index="{{ get_url(path='search_index.' ~ lang ~ '.json') | safe }}" hidden>
+<label for="search">Search articles</label>
+<div class="field">{{ icons::search() }}<input id="search" type="search" autocomplete="off"></div>
+<div class="tag-filter" role="group" aria-label="Filter by tag">
+<button class="button" type="button" data-tag="" aria-pressed="true">All</button>
+{% set tags = get_taxonomy(kind="tags") -%}
+{% for term in tags.items %}<button class="button" type="button" data-tag="{{ term.name }}" aria-pressed="false">{{ term.name }}</button>
+{% endfor -%}
+</div>
+</form>
+</div>
+{% for year in years -%}
+<section class="grid row year">
+<h2 class="entry-title">{{ year }}</h2>
+<div class="entries">
+{% for post in posts | filter(attribute="year", value=year) -%}
+<article class="entry" data-url="{{ post.permalink | safe }}" data-tags="{{ post.taxonomies.tags | default(value=[]) | join(sep='|') }}">
+<h3 class="entry-title"><a href="{{ post.permalink | safe }}">{{ post.title }}</a></h3>
+<div class="meta"><time datetime="{{ post.date }}">{{ post.date | date(format="%-d %B") }}</time>{% include "partials/tag_links.html" %}</div>
+</article>
+{% endfor -%}
+</div>
+</section>
+{% endfor -%}
+<p class="empty" role="status"></p>
+{% endblock %}

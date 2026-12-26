@@ -1,0 +1,17 @@
+{% set meta_title = config.title -%}
+{% if page_name %}{% set meta_title = page_name ~ " · " ~ config.title %}{% endif -%}
+<title>{{ meta_title }}</title>
+<meta property="og:title" content="{{ meta_title }}">
+<meta property="og:site_name" content="{{ config.title }}">
+{% if meta_description -%}
+<meta name="description" content="{{ meta_description }}">
+<meta property="og:description" content="{{ meta_description }}">
+{% endif -%}
+<meta property="og:type" content="{% if page %}article{% else %}website{% endif %}">
+{% if current_url -%}
+<meta property="og:url" content="{{ current_url | safe }}">
+<link rel="canonical" href="{{ current_url | safe }}">
+{% endif -%}
+{% if config.generate_feeds -%}
+<link rel="alternate" type="application/atom+xml" title="{{ config.title }}" href="{{ get_url(path='atom.xml') | safe }}">
+{%- endif %}

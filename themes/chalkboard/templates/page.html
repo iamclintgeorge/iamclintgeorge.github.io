@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block meta -%}
+{% set page_name = page.title -%}
+{% set meta_description = page.description | default(value="") -%}
+{% include "partials/meta.html" %}
+{%- endblock %}
+{% block main %}
+{% set post = page -%}
+<div class="grid article-head">
+{% include "partials/article_meta.html" %}
+<h1>{{ page.title }}</h1>
+</div>
+<div class="grid article-body">
+<aside>
+{% if page.toc -%}
+<nav class="toc" aria-labelledby="toc-label">
+<p id="toc-label">On this page</p>
+<ol>
+{% for heading in page.toc %}<li><a href="{{ heading.permalink | safe }}">{{ heading.title }}</a></li>{% endfor %}
+</ol></nav>
+{%- endif %}
+</aside>
+<article class="prose">
+{{ page.content | safe }}
+</article>
+</div>
+{# The oldest article has nothing older, so it points forward instead. -#}
+{% set next = page.higher | default(value=page.lower | default(value=false)) -%}
+{% if next -%}
+<div class="grid read-next">
+<span class="meta">Read next</span>
+<h2 class="title"><a href="{{ next.permalink | safe }}">{{ next.title }}</a></h2>
+</div>
+{%- endif %}
+{% endblock %}

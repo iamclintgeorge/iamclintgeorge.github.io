@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block meta -%}
+{% set page_name = term.name -%}
+{% set meta_description = "" -%}
+{% include "partials/meta.html" %}
+{%- endblock %}
+{% block main %}
+<div class="grid lead"><h1 class="title">{{ term.name }}</h1></div>
+{% include "partials/article_list.html" %}
+{% endblock %}

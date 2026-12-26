@@ -1,0 +1,53 @@
+@mixin light {
+  color-scheme: light;
+  --bg: #f3f4f6;
+  --surface: #fbfbfc;
+  --surface-2: #e9ebef;
+  --outline: #d0d3da;
+  --ink: #24272c;
+  --body: #41454d;
+  --mute: #5d626c;
+  --red: #c70101;
+  --ring: #9499a3;
+  --blue: #2f4c8a;
+  --brass: #75531b;
+  --sage: #3f6b4f;
+  --moon: block;
+  --sun: none;
+}
+
+@mixin dark {
+  color-scheme: dark;
+  --bg: #1c1e22;
+  --surface: #24272c;
+  --surface-2: #2e3238;
+  --outline: #363a41;
+  --ink: #e6e8ec;
+  --body: #c5c9d0;
+  --mute: #a0a5af;
+  --red: #f7474d;
+  --ring: #9499a3;
+  --blue: #9db1de;
+  --brass: #e3c27a;
+  --sage: #9dbf95;
+  --moon: none;
+  --sun: block;
+}
+
+:root {
+  @include light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    @include dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  @include dark;
+}
+
+$sans: Inter, system-ui, sans-serif;
+$mono: "Geist Mono", ui-monospace, monospace;
+$phone: "(max-width: 760px)";

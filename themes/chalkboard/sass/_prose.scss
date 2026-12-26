@@ -1,0 +1,179 @@
+.prose {
+  color: var(--body);
+  font-size: 18px;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+
+  > :first-child {
+    margin-top: 0;
+  }
+
+  p,
+  ul,
+  ol,
+  pre,
+  table,
+  figure {
+    margin: 0 0 20px;
+  }
+
+  b,
+  strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  p a,
+  li a,
+  td a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--mute);
+    text-underline-offset: 4px;
+
+    &:hover {
+      color: var(--red);
+      text-decoration-color: currentColor;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--ink);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  // Some posts start their sections at h1; both levels look the same.
+  h1,
+  h2 {
+    margin: 64px 0 16px;
+    font-size: 22px;
+    line-height: 1.3;
+  }
+
+  h3 {
+    margin: 40px 0 8px;
+    font-size: 18px;
+    line-height: 1.4;
+  }
+
+  // A note, not a heading level.
+  h4 {
+    margin: 32px 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--red);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  ul,
+  ol {
+    padding-left: 1.2em;
+  }
+
+  li {
+    margin-bottom: 8px;
+
+    &::marker {
+      color: var(--mute);
+    }
+  }
+
+  blockquote {
+    margin: 0 0 32px;
+    color: var(--ink);
+    font-size: 22px;
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  cite {
+    display: block;
+    margin-top: 8px;
+    color: var(--mute);
+    font-size: 13px;
+    font-style: normal;
+    line-height: 1.5;
+    letter-spacing: 0;
+  }
+
+  code {
+    padding: 2px 5px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    color: var(--ink);
+    font: 0.85em $mono;
+  }
+
+  pre {
+    overflow-x: auto;
+    padding: 16px;
+    border: 1px solid var(--outline);
+    border-radius: 12px;
+    background: var(--surface);
+    line-height: 1.6;
+
+    code {
+      padding: 0;
+      background: none;
+      font-size: 14px;
+      line-height: inherit;
+    }
+  }
+
+  hr {
+    margin: 64px 0 40px;
+    border: 0;
+    border-top: 1px solid var(--ink);
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 16px;
+  }
+
+  th,
+  td {
+    padding: 8px 24px 8px 0;
+    border-bottom: 1px solid var(--outline);
+    text-align: left;
+  }
+}
+
+.anchor {
+  margin-left: 8px;
+  color: var(--mute);
+  font-weight: 400;
+  opacity: 0;
+
+  // In CSS so the mark stays out of excerpts and the search index.
+  &::before {
+    content: "#";
+  }
+
+  :hover > &,
+  &:focus-visible {
+    opacity: 1;
+  }
+}
+
+@media (hover: none) {
+  .anchor {
+    display: none;
+  }
+}
